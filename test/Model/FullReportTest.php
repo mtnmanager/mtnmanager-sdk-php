@@ -35,7 +35,7 @@ use PHPUnit\Framework\TestCase;
  * FullReportTest Class Doc Comment
  *
  * @category    Class
- * @description The all-in-one endpoint containing the full report — resort information, current status,  runs, lifts, snow, terrain parks, summer trails, hours, and weather.
+ * @description The all-in-one endpoint containing the full report — resort information, current status,  runs, lifts, snow, terrain parks, summer trails, and hours. Weather and webcams  have their own endpoints.
  * @package     MtnManager
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -156,24 +156,6 @@ class FullReportTest extends TestCase
      * Test attribute "hours"
      */
     public function testPropertyHours()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "weather"
-     */
-    public function testPropertyWeather()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "webcams"
-     */
-    public function testPropertyWebcams()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

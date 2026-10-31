@@ -115,6 +115,7 @@ Class | Method | HTTP request | Description
 - [HourlyForecastImperial](docs/Model/HourlyForecastImperial.md)
 - [HourlyForecastMetric](docs/Model/HourlyForecastMetric.md)
 - [LabelOffset](docs/Model/LabelOffset.md)
+- [Language](docs/Model/Language.md)
 - [Lift](docs/Model/Lift.md)
 - [LiftStatus](docs/Model/LiftStatus.md)
 - [LiftType](docs/Model/LiftType.md)
@@ -173,7 +174,6 @@ Class | Method | HTTP request | Description
 - [WeatherConditionCode](docs/Model/WeatherConditionCode.md)
 - [Webcam](docs/Model/Webcam.md)
 - [WebcamHistoryFrame](docs/Model/WebcamHistoryFrame.md)
-- [WebcamHistoryQuery](docs/Model/WebcamHistoryQuery.md)
 - [WebcamHistoryResponse](docs/Model/WebcamHistoryResponse.md)
 
 ## Authorization

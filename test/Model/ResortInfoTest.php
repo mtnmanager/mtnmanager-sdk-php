@@ -135,6 +135,15 @@ class ResortInfoTest extends TestCase
     }
 
     /**
+     * Test attribute "default_language"
+     */
+    public function testPropertyDefaultLanguage()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "logo_url"
      */
     public function testPropertyLogoUrl()

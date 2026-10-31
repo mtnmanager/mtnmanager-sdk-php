@@ -673,7 +673,7 @@ No authorization required
 ## `getWebcamHistory()`
 
 ```php
-getWebcamHistory($uuid, $from, $to, $accept_language): \MtnManager\Model\WebcamHistoryResponse
+getWebcamHistory($uuid, $accept_language): \MtnManager\Model\WebcamHistoryResponse
 ```
 
 Get webcam history
@@ -692,12 +692,10 @@ $apiInstance = new MtnManager\Api\MtnManagerApi(
     new GuzzleHttp\Client()
 );
 $uuid = 'uuid_example'; // string | Resource UUID
-$from = 'null'; // string | Inclusive lower bound on `captured_at` (RFC 3339).
-$to = 'null'; // string | Inclusive upper bound on `captured_at` (RFC 3339).
 $accept_language = fr-CA; // string | Preferred language and optional region for human-readable strings in the response (e.g. operating hours summaries, weather conditions). Supports `en`, `fr`, `de`, `it`, and `es`, with optional region tags such as `fr-CA` or `de-CH`. Defaults to English when omitted or unsupported.
 
 try {
-    $result = $apiInstance->getWebcamHistory($uuid, $from, $to, $accept_language);
+    $result = $apiInstance->getWebcamHistory($uuid, $accept_language);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MtnManagerApi->getWebcamHistory: ', $e->getMessage(), PHP_EOL;
@@ -709,8 +707,6 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **uuid** | **string**| Resource UUID | |
-| **from** | **string**| Inclusive lower bound on &#x60;captured_at&#x60; (RFC 3339). | [optional] [default to &#39;null&#39;] |
-| **to** | **string**| Inclusive upper bound on &#x60;captured_at&#x60; (RFC 3339). | [optional] [default to &#39;null&#39;] |
 | **accept_language** | **string**| Preferred language and optional region for human-readable strings in the response (e.g. operating hours summaries, weather conditions). Supports &#x60;en&#x60;, &#x60;fr&#x60;, &#x60;de&#x60;, &#x60;it&#x60;, and &#x60;es&#x60;, with optional region tags such as &#x60;fr-CA&#x60; or &#x60;de-CH&#x60;. Defaults to English when omitted or unsupported. | [optional] |
 
 ### Return type

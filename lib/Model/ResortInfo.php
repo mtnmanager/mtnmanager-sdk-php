@@ -65,6 +65,7 @@ class ResortInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'timezone' => 'string',
         'region' => '\MtnManager\Model\Region',
         'unit_preference' => '\MtnManager\Model\UnitPreference',
+        'default_language' => '\MtnManager\Model\Language',
         'logo_url' => 'string'
     ];
 
@@ -82,6 +83,7 @@ class ResortInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'timezone' => null,
         'region' => null,
         'unit_preference' => null,
+        'default_language' => null,
         'logo_url' => null
     ];
 
@@ -97,6 +99,7 @@ class ResortInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'timezone' => false,
         'region' => false,
         'unit_preference' => false,
+        'default_language' => false,
         'logo_url' => true
     ];
 
@@ -192,6 +195,7 @@ class ResortInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'timezone' => 'timezone',
         'region' => 'region',
         'unit_preference' => 'unit_preference',
+        'default_language' => 'default_language',
         'logo_url' => 'logo_url'
     ];
 
@@ -207,6 +211,7 @@ class ResortInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'timezone' => 'setTimezone',
         'region' => 'setRegion',
         'unit_preference' => 'setUnitPreference',
+        'default_language' => 'setDefaultLanguage',
         'logo_url' => 'setLogoUrl'
     ];
 
@@ -222,6 +227,7 @@ class ResortInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         'timezone' => 'getTimezone',
         'region' => 'getRegion',
         'unit_preference' => 'getUnitPreference',
+        'default_language' => 'getDefaultLanguage',
         'logo_url' => 'getLogoUrl'
     ];
 
@@ -288,6 +294,7 @@ class ResortInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('timezone', $data ?? [], null);
         $this->setIfExists('region', $data ?? [], null);
         $this->setIfExists('unit_preference', $data ?? [], null);
+        $this->setIfExists('default_language', $data ?? [], null);
         $this->setIfExists('logo_url', $data ?? [], null);
     }
 
@@ -335,6 +342,9 @@ class ResortInfo implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['unit_preference'] === null) {
             $invalidProperties[] = "'unit_preference' can't be null";
+        }
+        if ($this->container['default_language'] === null) {
+            $invalidProperties[] = "'default_language' can't be null";
         }
         return $invalidProperties;
     }
@@ -509,6 +519,33 @@ class ResortInfo implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable unit_preference cannot be null');
         }
         $this->container['unit_preference'] = $unit_preference;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_language
+     *
+     * @return \MtnManager\Model\Language
+     */
+    public function getDefaultLanguage()
+    {
+        return $this->container['default_language'];
+    }
+
+    /**
+     * Sets default_language
+     *
+     * @param \MtnManager\Model\Language $default_language The language human-readable strings are served in when the request's  `Accept-Language` names no supported language.
+     *
+     * @return self
+     */
+    public function setDefaultLanguage($default_language)
+    {
+        if (is_null($default_language)) {
+            throw new \InvalidArgumentException('non-nullable default_language cannot be null');
+        }
+        $this->container['default_language'] = $default_language;
 
         return $this;
     }

@@ -1,6 +1,6 @@
 <?php
 /**
- * WebcamHistoryQueryTest
+ * LanguageTest
  *
  * PHP version 8.1
  *
@@ -32,15 +32,15 @@ namespace MtnManager\Test\Model;
 use PHPUnit\Framework\TestCase;
 
 /**
- * WebcamHistoryQueryTest Class Doc Comment
+ * LanguageTest Class Doc Comment
  *
  * @category    Class
- * @description Query parameters for the history endpoint.
+ * @description A language we localize into. Serializes as its BCP-47 tag (&#x60;\&quot;en\&quot;&#x60;, &#x60;\&quot;fr\&quot;&#x60;,  &#x60;\&quot;de-CH\&quot;&#x60;, …), which is also the form a resort&#39;s news languages are stored  and keyed in, and the label an account&#39;s &#x60;default_language&#x60; is stored as.
  * @package     MtnManager
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
  */
-class WebcamHistoryQueryTest extends TestCase
+class LanguageTest extends TestCase
 {
 
     /**
@@ -72,27 +72,9 @@ class WebcamHistoryQueryTest extends TestCase
     }
 
     /**
-     * Test "WebcamHistoryQuery"
+     * Test "Language"
      */
-    public function testWebcamHistoryQuery()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "from"
-     */
-    public function testPropertyFrom()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "to"
-     */
-    public function testPropertyTo()
+    public function testLanguage()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

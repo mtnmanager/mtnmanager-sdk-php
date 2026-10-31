@@ -3267,8 +3267,6 @@ class MtnManagerApi
      * Get webcam history
      *
      * @param  string $uuid Resource UUID (required)
-     * @param  string|null $from Inclusive lower bound on &#x60;captured_at&#x60; (RFC 3339). (optional, default to 'null')
-     * @param  string|null $to Inclusive upper bound on &#x60;captured_at&#x60; (RFC 3339). (optional, default to 'null')
      * @param  string|null $accept_language Preferred language and optional region for human-readable strings in the response (e.g. operating hours summaries, weather conditions). Supports &#x60;en&#x60;, &#x60;fr&#x60;, &#x60;de&#x60;, &#x60;it&#x60;, and &#x60;es&#x60;, with optional region tags such as &#x60;fr-CA&#x60; or &#x60;de-CH&#x60;. Defaults to English when omitted or unsupported. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWebcamHistory'] to see the possible values for this operation
      *
@@ -3276,9 +3274,9 @@ class MtnManagerApi
      * @throws \InvalidArgumentException
      * @return \MtnManager\Model\WebcamHistoryResponse
      */
-    public function getWebcamHistory($uuid, $from = 'null', $to = 'null', $accept_language = null, string $contentType = self::contentTypes['getWebcamHistory'][0])
+    public function getWebcamHistory($uuid, $accept_language = null, string $contentType = self::contentTypes['getWebcamHistory'][0])
     {
-        list($response) = $this->getWebcamHistoryWithHttpInfo($uuid, $from, $to, $accept_language, $contentType);
+        list($response) = $this->getWebcamHistoryWithHttpInfo($uuid, $accept_language, $contentType);
         return $response;
     }
 
@@ -3288,8 +3286,6 @@ class MtnManagerApi
      * Get webcam history
      *
      * @param  string $uuid Resource UUID (required)
-     * @param  string|null $from Inclusive lower bound on &#x60;captured_at&#x60; (RFC 3339). (optional, default to 'null')
-     * @param  string|null $to Inclusive upper bound on &#x60;captured_at&#x60; (RFC 3339). (optional, default to 'null')
      * @param  string|null $accept_language Preferred language and optional region for human-readable strings in the response (e.g. operating hours summaries, weather conditions). Supports &#x60;en&#x60;, &#x60;fr&#x60;, &#x60;de&#x60;, &#x60;it&#x60;, and &#x60;es&#x60;, with optional region tags such as &#x60;fr-CA&#x60; or &#x60;de-CH&#x60;. Defaults to English when omitted or unsupported. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWebcamHistory'] to see the possible values for this operation
      *
@@ -3297,9 +3293,9 @@ class MtnManagerApi
      * @throws \InvalidArgumentException
      * @return array of \MtnManager\Model\WebcamHistoryResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWebcamHistoryWithHttpInfo($uuid, $from = 'null', $to = 'null', $accept_language = null, string $contentType = self::contentTypes['getWebcamHistory'][0])
+    public function getWebcamHistoryWithHttpInfo($uuid, $accept_language = null, string $contentType = self::contentTypes['getWebcamHistory'][0])
     {
-        $request = $this->getWebcamHistoryRequest($uuid, $from, $to, $accept_language, $contentType);
+        $request = $this->getWebcamHistoryRequest($uuid, $accept_language, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3376,17 +3372,15 @@ class MtnManagerApi
      * Get webcam history
      *
      * @param  string $uuid Resource UUID (required)
-     * @param  string|null $from Inclusive lower bound on &#x60;captured_at&#x60; (RFC 3339). (optional, default to 'null')
-     * @param  string|null $to Inclusive upper bound on &#x60;captured_at&#x60; (RFC 3339). (optional, default to 'null')
      * @param  string|null $accept_language Preferred language and optional region for human-readable strings in the response (e.g. operating hours summaries, weather conditions). Supports &#x60;en&#x60;, &#x60;fr&#x60;, &#x60;de&#x60;, &#x60;it&#x60;, and &#x60;es&#x60;, with optional region tags such as &#x60;fr-CA&#x60; or &#x60;de-CH&#x60;. Defaults to English when omitted or unsupported. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWebcamHistory'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWebcamHistoryAsync($uuid, $from = 'null', $to = 'null', $accept_language = null, string $contentType = self::contentTypes['getWebcamHistory'][0])
+    public function getWebcamHistoryAsync($uuid, $accept_language = null, string $contentType = self::contentTypes['getWebcamHistory'][0])
     {
-        return $this->getWebcamHistoryAsyncWithHttpInfo($uuid, $from, $to, $accept_language, $contentType)
+        return $this->getWebcamHistoryAsyncWithHttpInfo($uuid, $accept_language, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3400,18 +3394,16 @@ class MtnManagerApi
      * Get webcam history
      *
      * @param  string $uuid Resource UUID (required)
-     * @param  string|null $from Inclusive lower bound on &#x60;captured_at&#x60; (RFC 3339). (optional, default to 'null')
-     * @param  string|null $to Inclusive upper bound on &#x60;captured_at&#x60; (RFC 3339). (optional, default to 'null')
      * @param  string|null $accept_language Preferred language and optional region for human-readable strings in the response (e.g. operating hours summaries, weather conditions). Supports &#x60;en&#x60;, &#x60;fr&#x60;, &#x60;de&#x60;, &#x60;it&#x60;, and &#x60;es&#x60;, with optional region tags such as &#x60;fr-CA&#x60; or &#x60;de-CH&#x60;. Defaults to English when omitted or unsupported. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWebcamHistory'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWebcamHistoryAsyncWithHttpInfo($uuid, $from = 'null', $to = 'null', $accept_language = null, string $contentType = self::contentTypes['getWebcamHistory'][0])
+    public function getWebcamHistoryAsyncWithHttpInfo($uuid, $accept_language = null, string $contentType = self::contentTypes['getWebcamHistory'][0])
     {
         $returnType = '\MtnManager\Model\WebcamHistoryResponse';
-        $request = $this->getWebcamHistoryRequest($uuid, $from, $to, $accept_language, $contentType);
+        $request = $this->getWebcamHistoryRequest($uuid, $accept_language, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3453,15 +3445,13 @@ class MtnManagerApi
      * Create request for operation 'getWebcamHistory'
      *
      * @param  string $uuid Resource UUID (required)
-     * @param  string|null $from Inclusive lower bound on &#x60;captured_at&#x60; (RFC 3339). (optional, default to 'null')
-     * @param  string|null $to Inclusive upper bound on &#x60;captured_at&#x60; (RFC 3339). (optional, default to 'null')
      * @param  string|null $accept_language Preferred language and optional region for human-readable strings in the response (e.g. operating hours summaries, weather conditions). Supports &#x60;en&#x60;, &#x60;fr&#x60;, &#x60;de&#x60;, &#x60;it&#x60;, and &#x60;es&#x60;, with optional region tags such as &#x60;fr-CA&#x60; or &#x60;de-CH&#x60;. Defaults to English when omitted or unsupported. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWebcamHistory'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWebcamHistoryRequest($uuid, $from = 'null', $to = 'null', $accept_language = null, string $contentType = self::contentTypes['getWebcamHistory'][0])
+    public function getWebcamHistoryRequest($uuid, $accept_language = null, string $contentType = self::contentTypes['getWebcamHistory'][0])
     {
 
         // verify the required parameter 'uuid' is set
@@ -3473,8 +3463,6 @@ class MtnManagerApi
 
 
 
-
-
         $resourcePath = '/api/v1/report/webcam/{uuid}/history';
         $formParams = [];
         $queryParams = [];
@@ -3482,24 +3470,6 @@ class MtnManagerApi
         $httpBody = '';
         $multipart = false;
 
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $from,
-            'from', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $to,
-            'to', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
 
         // header params
         if ($accept_language !== null) {

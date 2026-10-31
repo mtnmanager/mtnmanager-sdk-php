@@ -36,7 +36,7 @@ use \MtnManager\ObjectSerializer;
  * FullReport Class Doc Comment
  *
  * @category Class
- * @description The all-in-one endpoint containing the full report — resort information, current status,  runs, lifts, snow, terrain parks, summer trails, hours, and weather.
+ * @description The all-in-one endpoint containing the full report — resort information, current status,  runs, lifts, snow, terrain parks, summer trails, and hours. Weather and webcams  have their own endpoints.
  * @package  MtnManager
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -67,9 +67,7 @@ class FullReport implements ModelInterface, ArrayAccess, \JsonSerializable
         'terrain_parks' => '\MtnManager\Model\TerrainPark[]',
         'parking_lots' => '\MtnManager\Model\ParkingLot[]',
         'summer_trails' => '\MtnManager\Model\SummerTrail[]',
-        'hours' => '\MtnManager\Model\OperatingHours',
-        'weather' => '\MtnManager\Model\Weather[]',
-        'webcams' => '\MtnManager\Model\Webcam[]'
+        'hours' => '\MtnManager\Model\OperatingHours'
     ];
 
     /**
@@ -88,9 +86,7 @@ class FullReport implements ModelInterface, ArrayAccess, \JsonSerializable
         'terrain_parks' => null,
         'parking_lots' => null,
         'summer_trails' => null,
-        'hours' => null,
-        'weather' => null,
-        'webcams' => null
+        'hours' => null
     ];
 
     /**
@@ -107,9 +103,7 @@ class FullReport implements ModelInterface, ArrayAccess, \JsonSerializable
         'terrain_parks' => false,
         'parking_lots' => false,
         'summer_trails' => false,
-        'hours' => false,
-        'weather' => false,
-        'webcams' => false
+        'hours' => false
     ];
 
     /**
@@ -206,9 +200,7 @@ class FullReport implements ModelInterface, ArrayAccess, \JsonSerializable
         'terrain_parks' => 'terrain_parks',
         'parking_lots' => 'parking_lots',
         'summer_trails' => 'summer_trails',
-        'hours' => 'hours',
-        'weather' => 'weather',
-        'webcams' => 'webcams'
+        'hours' => 'hours'
     ];
 
     /**
@@ -225,9 +217,7 @@ class FullReport implements ModelInterface, ArrayAccess, \JsonSerializable
         'terrain_parks' => 'setTerrainParks',
         'parking_lots' => 'setParkingLots',
         'summer_trails' => 'setSummerTrails',
-        'hours' => 'setHours',
-        'weather' => 'setWeather',
-        'webcams' => 'setWebcams'
+        'hours' => 'setHours'
     ];
 
     /**
@@ -244,9 +234,7 @@ class FullReport implements ModelInterface, ArrayAccess, \JsonSerializable
         'terrain_parks' => 'getTerrainParks',
         'parking_lots' => 'getParkingLots',
         'summer_trails' => 'getSummerTrails',
-        'hours' => 'getHours',
-        'weather' => 'getWeather',
-        'webcams' => 'getWebcams'
+        'hours' => 'getHours'
     ];
 
     /**
@@ -315,8 +303,6 @@ class FullReport implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('parking_lots', $data ?? [], null);
         $this->setIfExists('summer_trails', $data ?? [], null);
         $this->setIfExists('hours', $data ?? [], null);
-        $this->setIfExists('weather', $data ?? [], null);
-        $this->setIfExists('webcams', $data ?? [], null);
     }
 
     /**
@@ -627,60 +613,6 @@ class FullReport implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable hours cannot be null');
         }
         $this->container['hours'] = $hours;
-
-        return $this;
-    }
-
-    /**
-     * Gets weather
-     *
-     * @return \MtnManager\Model\Weather[]|null
-     */
-    public function getWeather()
-    {
-        return $this->container['weather'];
-    }
-
-    /**
-     * Sets weather
-     *
-     * @param \MtnManager\Model\Weather[]|null $weather Weather entries: the resort-wide entry first (current + forecast), then  any per-area current-conditions entries. Empty when weather is disabled  or unavailable.
-     *
-     * @return self
-     */
-    public function setWeather($weather)
-    {
-        if (is_null($weather)) {
-            throw new \InvalidArgumentException('non-nullable weather cannot be null');
-        }
-        $this->container['weather'] = $weather;
-
-        return $this;
-    }
-
-    /**
-     * Gets webcams
-     *
-     * @return \MtnManager\Model\Webcam[]|null
-     */
-    public function getWebcams()
-    {
-        return $this->container['webcams'];
-    }
-
-    /**
-     * Sets webcams
-     *
-     * @param \MtnManager\Model\Webcam[]|null $webcams Enabled webcams with the URLs of their current and last-daylight frames  plus thumbnails. Empty when the resort does not have webcams.
-     *
-     * @return self
-     */
-    public function setWebcams($webcams)
-    {
-        if (is_null($webcams)) {
-            throw new \InvalidArgumentException('non-nullable webcams cannot be null');
-        }
-        $this->container['webcams'] = $webcams;
 
         return $this;
     }
