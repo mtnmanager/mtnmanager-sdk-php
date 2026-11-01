@@ -36,7 +36,7 @@ use \MtnManager\ObjectSerializer;
  * PowderAlerts Class Doc Comment
  *
  * @category Class
- * @description Guest powder alerts the resort offers. Both are &#x60;false&#x60; when the resort  doesn&#39;t offer powder alerts.
+ * @description Guest powder alerts the resort offers. Both channels are &#x60;false&#x60; (and  &#x60;privacy_policy_url&#x60; is &#x60;null&#x60;) when the resort doesn&#39;t offer powder alerts.
  * @package  MtnManager
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,7 +60,8 @@ class PowderAlerts implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'text' => 'bool',
-        'push' => 'bool'
+        'push' => 'bool',
+        'privacy_policy_url' => 'string'
     ];
 
     /**
@@ -72,7 +73,8 @@ class PowderAlerts implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'text' => null,
-        'push' => null
+        'push' => null,
+        'privacy_policy_url' => null
     ];
 
     /**
@@ -82,7 +84,8 @@ class PowderAlerts implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'text' => false,
-        'push' => false
+        'push' => false,
+        'privacy_policy_url' => true
     ];
 
     /**
@@ -172,7 +175,8 @@ class PowderAlerts implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'text' => 'text',
-        'push' => 'push'
+        'push' => 'push',
+        'privacy_policy_url' => 'privacy_policy_url'
     ];
 
     /**
@@ -182,7 +186,8 @@ class PowderAlerts implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'text' => 'setText',
-        'push' => 'setPush'
+        'push' => 'setPush',
+        'privacy_policy_url' => 'setPrivacyPolicyUrl'
     ];
 
     /**
@@ -192,7 +197,8 @@ class PowderAlerts implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'text' => 'getText',
-        'push' => 'getPush'
+        'push' => 'getPush',
+        'privacy_policy_url' => 'getPrivacyPolicyUrl'
     ];
 
     /**
@@ -254,6 +260,7 @@ class PowderAlerts implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('text', $data ?? [], null);
         $this->setIfExists('push', $data ?? [], null);
+        $this->setIfExists('privacy_policy_url', $data ?? [], null);
     }
 
     /**
@@ -354,6 +361,40 @@ class PowderAlerts implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable push cannot be null');
         }
         $this->container['push'] = $push;
+
+        return $this;
+    }
+
+    /**
+     * Gets privacy_policy_url
+     *
+     * @return string|null
+     */
+    public function getPrivacyPolicyUrl()
+    {
+        return $this->container['privacy_policy_url'];
+    }
+
+    /**
+     * Sets privacy_policy_url
+     *
+     * @param string|null $privacy_policy_url Privacy policy to show guests when they sign up for powder alerts.  Present whenever at least one channel is offered.
+     *
+     * @return self
+     */
+    public function setPrivacyPolicyUrl($privacy_policy_url)
+    {
+        if (is_null($privacy_policy_url)) {
+            array_push($this->openAPINullablesSetToNull, 'privacy_policy_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('privacy_policy_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['privacy_policy_url'] = $privacy_policy_url;
 
         return $this;
     }

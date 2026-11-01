@@ -35,7 +35,7 @@ use PHPUnit\Framework\TestCase;
  * PowderAlertsTest Class Doc Comment
  *
  * @category    Class
- * @description Guest powder alerts the resort offers. Both are &#x60;false&#x60; when the resort  doesn&#39;t offer powder alerts.
+ * @description Guest powder alerts the resort offers. Both channels are &#x60;false&#x60; (and  &#x60;privacy_policy_url&#x60; is &#x60;null&#x60;) when the resort doesn&#39;t offer powder alerts.
  * @package     MtnManager
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -93,6 +93,15 @@ class PowderAlertsTest extends TestCase
      * Test attribute "push"
      */
     public function testPropertyPush()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "privacy_policy_url"
+     */
+    public function testPropertyPrivacyPolicyUrl()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
