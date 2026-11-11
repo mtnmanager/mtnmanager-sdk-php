@@ -19,5 +19,6 @@ Name | Type | Description | Notes
 **elevation_ft** | **int** | Camera elevation in both units; omitted when unset. | [optional]
 **elevation_m** | **int** |  | [optional]
 **last_frame_at** | **string** | Time of the most recently published frame; omitted until the first frame. | [optional]
+**is_daylight** | **bool** | Whether it is currently daylight at the resort, counting civil twilight  (the sun within 6° below the horizon) as daylight. Always &#x60;true&#x60; when the  resort has no location configured. |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

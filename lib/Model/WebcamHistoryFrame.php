@@ -418,7 +418,7 @@ class WebcamHistoryFrame implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets thumbhash
      *
-     * @param string $thumbhash ThumbHash of the frame (standard base64), recovered from the thumb object's  key. Empty string for legacy frames archived without one.
+     * @param string $thumbhash ThumbHash of the frame (standard base64).
      *
      * @return self
      */

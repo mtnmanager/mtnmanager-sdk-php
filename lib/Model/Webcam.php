@@ -73,7 +73,8 @@ class Webcam implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_history' => 'bool',
         'elevation_ft' => 'int',
         'elevation_m' => 'int',
-        'last_frame_at' => 'string'
+        'last_frame_at' => 'string',
+        'is_daylight' => 'bool'
     ];
 
     /**
@@ -98,7 +99,8 @@ class Webcam implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_history' => null,
         'elevation_ft' => 'int32',
         'elevation_m' => 'int32',
-        'last_frame_at' => null
+        'last_frame_at' => null,
+        'is_daylight' => null
     ];
 
     /**
@@ -121,7 +123,8 @@ class Webcam implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_history' => false,
         'elevation_ft' => true,
         'elevation_m' => true,
-        'last_frame_at' => true
+        'last_frame_at' => true,
+        'is_daylight' => false
     ];
 
     /**
@@ -224,7 +227,8 @@ class Webcam implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_history' => 'has_history',
         'elevation_ft' => 'elevation_ft',
         'elevation_m' => 'elevation_m',
-        'last_frame_at' => 'last_frame_at'
+        'last_frame_at' => 'last_frame_at',
+        'is_daylight' => 'is_daylight'
     ];
 
     /**
@@ -247,7 +251,8 @@ class Webcam implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_history' => 'setHasHistory',
         'elevation_ft' => 'setElevationFt',
         'elevation_m' => 'setElevationM',
-        'last_frame_at' => 'setLastFrameAt'
+        'last_frame_at' => 'setLastFrameAt',
+        'is_daylight' => 'setIsDaylight'
     ];
 
     /**
@@ -270,7 +275,8 @@ class Webcam implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_history' => 'getHasHistory',
         'elevation_ft' => 'getElevationFt',
         'elevation_m' => 'getElevationM',
-        'last_frame_at' => 'getLastFrameAt'
+        'last_frame_at' => 'getLastFrameAt',
+        'is_daylight' => 'getIsDaylight'
     ];
 
     /**
@@ -345,6 +351,7 @@ class Webcam implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('elevation_ft', $data ?? [], null);
         $this->setIfExists('elevation_m', $data ?? [], null);
         $this->setIfExists('last_frame_at', $data ?? [], null);
+        $this->setIfExists('is_daylight', $data ?? [], null);
     }
 
     /**
@@ -400,6 +407,9 @@ class Webcam implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['has_history'] === null) {
             $invalidProperties[] = "'has_history' can't be null";
+        }
+        if ($this->container['is_daylight'] === null) {
+            $invalidProperties[] = "'is_daylight' can't be null";
         }
         return $invalidProperties;
     }
@@ -859,6 +869,33 @@ class Webcam implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['last_frame_at'] = $last_frame_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_daylight
+     *
+     * @return bool
+     */
+    public function getIsDaylight()
+    {
+        return $this->container['is_daylight'];
+    }
+
+    /**
+     * Sets is_daylight
+     *
+     * @param bool $is_daylight Whether it is currently daylight at the resort, counting civil twilight  (the sun within 6° below the horizon) as daylight. Always `true` when the  resort has no location configured.
+     *
+     * @return self
+     */
+    public function setIsDaylight($is_daylight)
+    {
+        if (is_null($is_daylight)) {
+            throw new \InvalidArgumentException('non-nullable is_daylight cannot be null');
+        }
+        $this->container['is_daylight'] = $is_daylight;
 
         return $this;
     }

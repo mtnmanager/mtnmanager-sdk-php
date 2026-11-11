@@ -214,4 +214,13 @@ class WebcamTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "is_daylight"
+     */
+    public function testPropertyIsDaylight()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }
