@@ -216,6 +216,15 @@ class TerrainParkTest extends TestCase
     }
 
     /**
+     * Test attribute "lifts"
+     */
+    public function testPropertyLifts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "images"
      */
     public function testPropertyImages()

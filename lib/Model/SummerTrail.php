@@ -72,6 +72,7 @@ class SummerTrail implements ModelInterface, ArrayAccess, \JsonSerializable
         'area_name' => 'string',
         'area_display_order' => 'int',
         'updated_at' => '\DateTime',
+        'lifts' => '\MtnManager\Model\LinkedLift[]',
         'images' => '\MtnManager\Model\EntityImage[]'
     ];
 
@@ -96,6 +97,7 @@ class SummerTrail implements ModelInterface, ArrayAccess, \JsonSerializable
         'area_name' => null,
         'area_display_order' => 'int32',
         'updated_at' => 'date-time',
+        'lifts' => null,
         'images' => null
     ];
 
@@ -118,6 +120,7 @@ class SummerTrail implements ModelInterface, ArrayAccess, \JsonSerializable
         'area_name' => true,
         'area_display_order' => true,
         'updated_at' => false,
+        'lifts' => false,
         'images' => false
     ];
 
@@ -220,6 +223,7 @@ class SummerTrail implements ModelInterface, ArrayAccess, \JsonSerializable
         'area_name' => 'area_name',
         'area_display_order' => 'area_display_order',
         'updated_at' => 'updated_at',
+        'lifts' => 'lifts',
         'images' => 'images'
     ];
 
@@ -242,6 +246,7 @@ class SummerTrail implements ModelInterface, ArrayAccess, \JsonSerializable
         'area_name' => 'setAreaName',
         'area_display_order' => 'setAreaDisplayOrder',
         'updated_at' => 'setUpdatedAt',
+        'lifts' => 'setLifts',
         'images' => 'setImages'
     ];
 
@@ -264,6 +269,7 @@ class SummerTrail implements ModelInterface, ArrayAccess, \JsonSerializable
         'area_name' => 'getAreaName',
         'area_display_order' => 'getAreaDisplayOrder',
         'updated_at' => 'getUpdatedAt',
+        'lifts' => 'getLifts',
         'images' => 'getImages'
     ];
 
@@ -337,6 +343,7 @@ class SummerTrail implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('area_name', $data ?? [], null);
         $this->setIfExists('area_display_order', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
+        $this->setIfExists('lifts', $data ?? [], null);
         $this->setIfExists('images', $data ?? [], null);
     }
 
@@ -626,7 +633,7 @@ class SummerTrail implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets status
      *
-     * @param \MtnManager\Model\SummerTrailStatus $status Current operational status (open, closed, or unknown).
+     * @param \MtnManager\Model\SummerTrailStatus $status Current operational status (open, closed, on_hold, or unknown).
      *
      * @return self
      */
@@ -792,6 +799,33 @@ class SummerTrail implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable updated_at cannot be null');
         }
         $this->container['updated_at'] = $updated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets lifts
+     *
+     * @return \MtnManager\Model\LinkedLift[]|null
+     */
+    public function getLifts()
+    {
+        return $this->container['lifts'];
+    }
+
+    /**
+     * Sets lifts
+     *
+     * @param \MtnManager\Model\LinkedLift[]|null $lifts The lifts that give access to this trail, in lift display order.  Empty when none are set.
+     *
+     * @return self
+     */
+    public function setLifts($lifts)
+    {
+        if (is_null($lifts)) {
+            throw new \InvalidArgumentException('non-nullable lifts cannot be null');
+        }
+        $this->container['lifts'] = $lifts;
 
         return $this;
     }

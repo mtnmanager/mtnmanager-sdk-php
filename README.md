@@ -119,6 +119,7 @@ Class | Method | HTTP request | Description
 - [Lift](docs/Model/Lift.md)
 - [LiftStatus](docs/Model/LiftStatus.md)
 - [LiftType](docs/Model/LiftType.md)
+- [LinkedLift](docs/Model/LinkedLift.md)
 - [MarkerIcon](docs/Model/MarkerIcon.md)
 - [OperatingHours](docs/Model/OperatingHours.md)
 - [Overview](docs/Model/Overview.md)

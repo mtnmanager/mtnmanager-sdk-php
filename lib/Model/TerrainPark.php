@@ -74,6 +74,7 @@ class TerrainPark implements ModelInterface, ArrayAccess, \JsonSerializable
         'area_display_order' => 'int',
         'features' => '\MtnManager\Model\TerrainParkFeature[]',
         'updated_at' => '\DateTime',
+        'lifts' => '\MtnManager\Model\LinkedLift[]',
         'images' => '\MtnManager\Model\EntityImage[]'
     ];
 
@@ -100,6 +101,7 @@ class TerrainPark implements ModelInterface, ArrayAccess, \JsonSerializable
         'area_display_order' => 'int32',
         'features' => null,
         'updated_at' => 'date-time',
+        'lifts' => null,
         'images' => null
     ];
 
@@ -124,6 +126,7 @@ class TerrainPark implements ModelInterface, ArrayAccess, \JsonSerializable
         'area_display_order' => true,
         'features' => false,
         'updated_at' => false,
+        'lifts' => false,
         'images' => false
     ];
 
@@ -228,6 +231,7 @@ class TerrainPark implements ModelInterface, ArrayAccess, \JsonSerializable
         'area_display_order' => 'area_display_order',
         'features' => 'features',
         'updated_at' => 'updated_at',
+        'lifts' => 'lifts',
         'images' => 'images'
     ];
 
@@ -252,6 +256,7 @@ class TerrainPark implements ModelInterface, ArrayAccess, \JsonSerializable
         'area_display_order' => 'setAreaDisplayOrder',
         'features' => 'setFeatures',
         'updated_at' => 'setUpdatedAt',
+        'lifts' => 'setLifts',
         'images' => 'setImages'
     ];
 
@@ -276,6 +281,7 @@ class TerrainPark implements ModelInterface, ArrayAccess, \JsonSerializable
         'area_display_order' => 'getAreaDisplayOrder',
         'features' => 'getFeatures',
         'updated_at' => 'getUpdatedAt',
+        'lifts' => 'getLifts',
         'images' => 'getImages'
     ];
 
@@ -351,6 +357,7 @@ class TerrainPark implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('area_display_order', $data ?? [], null);
         $this->setIfExists('features', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
+        $this->setIfExists('lifts', $data ?? [], null);
         $this->setIfExists('images', $data ?? [], null);
     }
 
@@ -548,7 +555,7 @@ class TerrainPark implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets status
      *
-     * @param \MtnManager\Model\TerrainParkStatus $status Current operational status (open, closed, or unknown).
+     * @param \MtnManager\Model\TerrainParkStatus $status Current operational status (open, closed, on_hold, or unknown).
      *
      * @return self
      */
@@ -870,6 +877,33 @@ class TerrainPark implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable updated_at cannot be null');
         }
         $this->container['updated_at'] = $updated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets lifts
+     *
+     * @return \MtnManager\Model\LinkedLift[]|null
+     */
+    public function getLifts()
+    {
+        return $this->container['lifts'];
+    }
+
+    /**
+     * Sets lifts
+     *
+     * @param \MtnManager\Model\LinkedLift[]|null $lifts The lifts that give access to this terrain park, in lift display order.  Empty when none are set.
+     *
+     * @return self
+     */
+    public function setLifts($lifts)
+    {
+        if (is_null($lifts)) {
+            throw new \InvalidArgumentException('non-nullable lifts cannot be null');
+        }
+        $this->container['lifts'] = $lifts;
 
         return $this;
     }

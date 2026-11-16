@@ -48,6 +48,8 @@ class AmenityStatus
 
     public const CLOSED = 'closed';
 
+    public const ON_HOLD = 'on_hold';
+
     public const UNKNOWN = 'unknown';
 
     public const UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
@@ -61,6 +63,7 @@ class AmenityStatus
         return [
             self::OPEN,
             self::CLOSED,
+            self::ON_HOLD,
             self::UNKNOWN,
             self::UNKNOWN_DEFAULT_OPEN_API
         ];

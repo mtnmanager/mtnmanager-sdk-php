@@ -52,6 +52,8 @@ class AmenityCategory
 
     public const TUBING = 'tubing';
 
+    public const SKATING = 'skating';
+
     public const SKI_SCHOOL = 'ski_school';
 
     public const RENTAL_SHOP = 'rental_shop';
@@ -83,6 +85,7 @@ class AmenityCategory
             self::COFFEE,
             self::BAR,
             self::TUBING,
+            self::SKATING,
             self::SKI_SCHOOL,
             self::RENTAL_SHOP,
             self::DAYCARE,
