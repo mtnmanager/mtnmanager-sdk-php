@@ -67,7 +67,6 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         'website' => 'string',
         'status' => '\MtnManager\Model\AmenityStatus',
         'has_operating_hours' => 'bool',
-        'has_status' => 'bool',
         'opens_at' => 'string',
         'closes_at' => 'string',
         'schedules' => '\MtnManager\Model\Schedule[]',
@@ -90,7 +89,6 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         'website' => null,
         'status' => null,
         'has_operating_hours' => null,
-        'has_status' => null,
         'opens_at' => null,
         'closes_at' => null,
         'schedules' => null,
@@ -111,7 +109,6 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         'website' => false,
         'status' => false,
         'has_operating_hours' => false,
-        'has_status' => false,
         'opens_at' => true,
         'closes_at' => true,
         'schedules' => false,
@@ -212,7 +209,6 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         'website' => 'website',
         'status' => 'status',
         'has_operating_hours' => 'has_operating_hours',
-        'has_status' => 'has_status',
         'opens_at' => 'opens_at',
         'closes_at' => 'closes_at',
         'schedules' => 'schedules',
@@ -233,7 +229,6 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         'website' => 'setWebsite',
         'status' => 'setStatus',
         'has_operating_hours' => 'setHasOperatingHours',
-        'has_status' => 'setHasStatus',
         'opens_at' => 'setOpensAt',
         'closes_at' => 'setClosesAt',
         'schedules' => 'setSchedules',
@@ -254,7 +249,6 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         'website' => 'getWebsite',
         'status' => 'getStatus',
         'has_operating_hours' => 'getHasOperatingHours',
-        'has_status' => 'getHasStatus',
         'opens_at' => 'getOpensAt',
         'closes_at' => 'getClosesAt',
         'schedules' => 'getSchedules',
@@ -326,7 +320,6 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('website', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('has_operating_hours', $data ?? [], null);
-        $this->setIfExists('has_status', $data ?? [], null);
         $this->setIfExists('opens_at', $data ?? [], null);
         $this->setIfExists('closes_at', $data ?? [], null);
         $this->setIfExists('schedules', $data ?? [], null);
@@ -383,9 +376,6 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['has_operating_hours'] === null) {
             $invalidProperties[] = "'has_operating_hours' can't be null";
-        }
-        if ($this->container['has_status'] === null) {
-            $invalidProperties[] = "'has_status' can't be null";
         }
         if ($this->container['schedules'] === null) {
             $invalidProperties[] = "'schedules' can't be null";
@@ -617,33 +607,6 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable has_operating_hours cannot be null');
         }
         $this->container['has_operating_hours'] = $has_operating_hours;
-
-        return $this;
-    }
-
-    /**
-     * Gets has_status
-     *
-     * @return bool
-     */
-    public function getHasStatus()
-    {
-        return $this->container['has_status'];
-    }
-
-    /**
-     * Sets has_status
-     *
-     * @param bool $has_status Whether this amenity reports a status. When false, `status` is always  `unknown`. (It is also `unknown` while the resort doesn't track amenity  status at all.)
-     *
-     * @return self
-     */
-    public function setHasStatus($has_status)
-    {
-        if (is_null($has_status)) {
-            throw new \InvalidArgumentException('non-nullable has_status cannot be null');
-        }
-        $this->container['has_status'] = $has_status;
 
         return $this;
     }

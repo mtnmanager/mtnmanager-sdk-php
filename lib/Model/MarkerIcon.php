@@ -57,6 +57,8 @@ class MarkerIcon
 
     public const TUBING = 'tubing';
 
+    public const SKATING = 'skating';
+
     public const DAYCARE = 'daycare';
 
     public const TICKETING = 'ticketing';
@@ -105,6 +107,7 @@ class MarkerIcon
             self::SKI_SCHOOL,
             self::RENTAL_SHOP,
             self::TUBING,
+            self::SKATING,
             self::DAYCARE,
             self::TICKETING,
             self::LODGE,

@@ -153,15 +153,6 @@ class AmenityTest extends TestCase
     }
 
     /**
-     * Test attribute "has_status"
-     */
-    public function testPropertyHasStatus()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "opens_at"
      */
     public function testPropertyOpensAt()
