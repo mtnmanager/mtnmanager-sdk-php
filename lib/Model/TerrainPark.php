@@ -582,7 +582,7 @@ class TerrainPark implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_groomed
      *
-     * @param \DateTime|null $last_groomed When the terrain park was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), or if the terrain park grooming feature  is disabled.
+     * @param \DateTime|null $last_groomed When the terrain park was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), if the terrain park is closed, or if  the terrain park grooming feature is disabled.
      *
      * @return self
      */

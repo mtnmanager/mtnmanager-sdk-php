@@ -65,7 +65,6 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         'opens_at' => 'string',
         'closes_at' => 'string',
         'closure_reason' => '\MtnManager\Model\ClosureReason',
-        'special_event' => 'string',
         'amenities' => '\MtnManager\Model\AmenityCalendarEntry[]'
     ];
 
@@ -83,7 +82,6 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         'opens_at' => null,
         'closes_at' => null,
         'closure_reason' => null,
-        'special_event' => null,
         'amenities' => null
     ];
 
@@ -99,7 +97,6 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         'opens_at' => true,
         'closes_at' => true,
         'closure_reason' => true,
-        'special_event' => true,
         'amenities' => false
     ];
 
@@ -195,7 +192,6 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         'opens_at' => 'opens_at',
         'closes_at' => 'closes_at',
         'closure_reason' => 'closure_reason',
-        'special_event' => 'special_event',
         'amenities' => 'amenities'
     ];
 
@@ -211,7 +207,6 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         'opens_at' => 'setOpensAt',
         'closes_at' => 'setClosesAt',
         'closure_reason' => 'setClosureReason',
-        'special_event' => 'setSpecialEvent',
         'amenities' => 'setAmenities'
     ];
 
@@ -227,7 +222,6 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         'opens_at' => 'getOpensAt',
         'closes_at' => 'getClosesAt',
         'closure_reason' => 'getClosureReason',
-        'special_event' => 'getSpecialEvent',
         'amenities' => 'getAmenities'
     ];
 
@@ -294,7 +288,6 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('opens_at', $data ?? [], null);
         $this->setIfExists('closes_at', $data ?? [], null);
         $this->setIfExists('closure_reason', $data ?? [], null);
-        $this->setIfExists('special_event', $data ?? [], null);
         $this->setIfExists('amenities', $data ?? [], null);
     }
 
@@ -546,40 +539,6 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['closure_reason'] = $closure_reason;
-
-        return $this;
-    }
-
-    /**
-     * Gets special_event
-     *
-     * @return string|null
-     */
-    public function getSpecialEvent()
-    {
-        return $this->container['special_event'];
-    }
-
-    /**
-     * Sets special_event
-     *
-     * @param string|null $special_event Special event for this day.
-     *
-     * @return self
-     */
-    public function setSpecialEvent($special_event)
-    {
-        if (is_null($special_event)) {
-            array_push($this->openAPINullablesSetToNull, 'special_event');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('special_event', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['special_event'] = $special_event;
 
         return $this;
     }

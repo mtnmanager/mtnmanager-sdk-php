@@ -629,7 +629,7 @@ class Run implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_groomed
      *
-     * @param \DateTime|null $last_groomed When the run was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), or if the runs grooming feature is disabled.
+     * @param \DateTime|null $last_groomed When the run was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), if the run is closed, or if the runs  grooming feature is disabled.
      *
      * @return self
      */

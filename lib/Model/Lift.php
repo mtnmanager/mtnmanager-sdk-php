@@ -973,7 +973,7 @@ class Lift implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets opens_at
      *
-     * @param string|null $opens_at Today's scheduled opening time in 24-hour format (HH:MM), in resort's local timezone.  `null` if the lift has no scheduled hours for today.
+     * @param string|null $opens_at Today's opening time in 24-hour format (HH:MM), in the resort's local timezone.  Omitted when the lift has no schedule, or isn't scheduled to open today.
      *
      * @return self
      */
@@ -1007,7 +1007,7 @@ class Lift implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets closes_at
      *
-     * @param string|null $closes_at Today's scheduled closing time in 24-hour format (HH:MM), in resort's local timezone.  `null` if the lift has no scheduled hours for today.
+     * @param string|null $closes_at Today's closing time in 24-hour format (HH:MM), in the resort's local timezone.  Omitted when the lift has no schedule, or isn't scheduled to open today.
      *
      * @return self
      */

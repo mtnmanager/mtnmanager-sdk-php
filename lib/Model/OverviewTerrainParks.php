@@ -365,7 +365,7 @@ class OverviewTerrainParks implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets groomed
      *
-     * @param int|null $groomed Number of terrain parks groomed since the resort last closed (see  `groomed_today`).  Not included if the terrain park grooming feature is disabled.
+     * @param int|null $groomed Number of terrain parks groomed since the resort last closed (see  `groomed_today`). Closed terrain parks are not counted.  Not included if the terrain park grooming feature is disabled.
      *
      * @return self
      */
@@ -426,7 +426,7 @@ class OverviewTerrainParks implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at When the most recent update to terrain park status was made.
+     * @param \DateTime $updated_at When the most recent update to terrain park status or grooming was  made: the latest of the parks' own updates and their `last_groomed`.
      *
      * @return self
      */

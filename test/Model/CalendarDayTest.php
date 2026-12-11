@@ -135,15 +135,6 @@ class CalendarDayTest extends TestCase
     }
 
     /**
-     * Test attribute "special_event"
-     */
-    public function testPropertySpecialEvent()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "amenities"
      */
     public function testPropertyAmenities()

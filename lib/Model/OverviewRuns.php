@@ -379,7 +379,7 @@ class OverviewRuns implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets groomed
      *
-     * @param int|null $groomed Number of runs groomed since the resort last closed (see `groomed_today`).  Not included if the runs grooming feature is disabled.
+     * @param int|null $groomed Number of runs groomed since the resort last closed (see `groomed_today`).  Closed runs are not counted.  Not included if the runs grooming feature is disabled.
      *
      * @return self
      */
@@ -508,7 +508,7 @@ class OverviewRuns implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param \DateTime $updated_at When the most recent update to run status was made.
+     * @param \DateTime $updated_at When the most recent update to run status or grooming was made: the  latest of the runs' own updates and their `last_groomed`.
      *
      * @return self
      */
