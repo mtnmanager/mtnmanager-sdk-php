@@ -65,7 +65,8 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         'opens_at' => 'string',
         'closes_at' => 'string',
         'closure_reason' => '\MtnManager\Model\ClosureReason',
-        'amenities' => '\MtnManager\Model\AmenityCalendarEntry[]'
+        'amenities' => '\MtnManager\Model\AmenityCalendarEntry[]',
+        'lifts' => '\MtnManager\Model\LiftCalendarEntry[]'
     ];
 
     /**
@@ -82,7 +83,8 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         'opens_at' => null,
         'closes_at' => null,
         'closure_reason' => null,
-        'amenities' => null
+        'amenities' => null,
+        'lifts' => null
     ];
 
     /**
@@ -97,7 +99,8 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         'opens_at' => true,
         'closes_at' => true,
         'closure_reason' => true,
-        'amenities' => false
+        'amenities' => false,
+        'lifts' => false
     ];
 
     /**
@@ -192,7 +195,8 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         'opens_at' => 'opens_at',
         'closes_at' => 'closes_at',
         'closure_reason' => 'closure_reason',
-        'amenities' => 'amenities'
+        'amenities' => 'amenities',
+        'lifts' => 'lifts'
     ];
 
     /**
@@ -207,7 +211,8 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         'opens_at' => 'setOpensAt',
         'closes_at' => 'setClosesAt',
         'closure_reason' => 'setClosureReason',
-        'amenities' => 'setAmenities'
+        'amenities' => 'setAmenities',
+        'lifts' => 'setLifts'
     ];
 
     /**
@@ -222,7 +227,8 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         'opens_at' => 'getOpensAt',
         'closes_at' => 'getClosesAt',
         'closure_reason' => 'getClosureReason',
-        'amenities' => 'getAmenities'
+        'amenities' => 'getAmenities',
+        'lifts' => 'getLifts'
     ];
 
     /**
@@ -289,6 +295,7 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('closes_at', $data ?? [], null);
         $this->setIfExists('closure_reason', $data ?? [], null);
         $this->setIfExists('amenities', $data ?? [], null);
+        $this->setIfExists('lifts', $data ?? [], null);
     }
 
     /**
@@ -566,6 +573,33 @@ class CalendarDay implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable amenities cannot be null');
         }
         $this->container['amenities'] = $amenities;
+
+        return $this;
+    }
+
+    /**
+     * Gets lifts
+     *
+     * @return \MtnManager\Model\LiftCalendarEntry[]|null
+     */
+    public function getLifts()
+    {
+        return $this->container['lifts'];
+    }
+
+    /**
+     * Sets lifts
+     *
+     * @param \MtnManager\Model\LiftCalendarEntry[]|null $lifts Per-lift hours for this day. Only included when lift hours are configured.
+     *
+     * @return self
+     */
+    public function setLifts($lifts)
+    {
+        if (is_null($lifts)) {
+            throw new \InvalidArgumentException('non-nullable lifts cannot be null');
+        }
+        $this->container['lifts'] = $lifts;
 
         return $this;
     }

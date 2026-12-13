@@ -135,6 +135,15 @@ class AmenityTest extends TestCase
     }
 
     /**
+     * Test attribute "booking_url"
+     */
+    public function testPropertyBookingUrl()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "status"
      */
     public function testPropertyStatus()
@@ -180,9 +189,27 @@ class AmenityTest extends TestCase
     }
 
     /**
+     * Test attribute "logo_url"
+     */
+    public function testPropertyLogoUrl()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "images"
      */
     public function testPropertyImages()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "menus"
+     */
+    public function testPropertyMenus()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

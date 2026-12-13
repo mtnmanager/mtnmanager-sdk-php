@@ -106,4 +106,13 @@ class OperatingHoursTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "lift_schedules"
+     */
+    public function testPropertyLiftSchedules()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

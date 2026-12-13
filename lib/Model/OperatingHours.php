@@ -61,7 +61,8 @@ class OperatingHours implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'schedules' => '\MtnManager\Model\Schedule[]',
         'calendar_days' => '\MtnManager\Model\CalendarDay[]',
-        'amenity_schedules' => '\MtnManager\Model\AmenitySchedule[]'
+        'amenity_schedules' => '\MtnManager\Model\AmenitySchedule[]',
+        'lift_schedules' => '\MtnManager\Model\LiftSchedule[]'
     ];
 
     /**
@@ -74,7 +75,8 @@ class OperatingHours implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'schedules' => null,
         'calendar_days' => null,
-        'amenity_schedules' => null
+        'amenity_schedules' => null,
+        'lift_schedules' => null
     ];
 
     /**
@@ -85,7 +87,8 @@ class OperatingHours implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'schedules' => false,
         'calendar_days' => false,
-        'amenity_schedules' => false
+        'amenity_schedules' => false,
+        'lift_schedules' => false
     ];
 
     /**
@@ -176,7 +179,8 @@ class OperatingHours implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'schedules' => 'schedules',
         'calendar_days' => 'calendar_days',
-        'amenity_schedules' => 'amenity_schedules'
+        'amenity_schedules' => 'amenity_schedules',
+        'lift_schedules' => 'lift_schedules'
     ];
 
     /**
@@ -187,7 +191,8 @@ class OperatingHours implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'schedules' => 'setSchedules',
         'calendar_days' => 'setCalendarDays',
-        'amenity_schedules' => 'setAmenitySchedules'
+        'amenity_schedules' => 'setAmenitySchedules',
+        'lift_schedules' => 'setLiftSchedules'
     ];
 
     /**
@@ -198,7 +203,8 @@ class OperatingHours implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'schedules' => 'getSchedules',
         'calendar_days' => 'getCalendarDays',
-        'amenity_schedules' => 'getAmenitySchedules'
+        'amenity_schedules' => 'getAmenitySchedules',
+        'lift_schedules' => 'getLiftSchedules'
     ];
 
     /**
@@ -261,6 +267,7 @@ class OperatingHours implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('schedules', $data ?? [], null);
         $this->setIfExists('calendar_days', $data ?? [], null);
         $this->setIfExists('amenity_schedules', $data ?? [], null);
+        $this->setIfExists('lift_schedules', $data ?? [], null);
     }
 
     /**
@@ -388,6 +395,33 @@ class OperatingHours implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable amenity_schedules cannot be null');
         }
         $this->container['amenity_schedules'] = $amenity_schedules;
+
+        return $this;
+    }
+
+    /**
+     * Gets lift_schedules
+     *
+     * @return \MtnManager\Model\LiftSchedule[]|null
+     */
+    public function getLiftSchedules()
+    {
+        return $this->container['lift_schedules'];
+    }
+
+    /**
+     * Sets lift_schedules
+     *
+     * @param \MtnManager\Model\LiftSchedule[]|null $lift_schedules Per-lift operating schedules, in lift number order. Only included when  lift hours are configured.
+     *
+     * @return self
+     */
+    public function setLiftSchedules($lift_schedules)
+    {
+        if (is_null($lift_schedules)) {
+            throw new \InvalidArgumentException('non-nullable lift_schedules cannot be null');
+        }
+        $this->container['lift_schedules'] = $lift_schedules;
 
         return $this;
     }

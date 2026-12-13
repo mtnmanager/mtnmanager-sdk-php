@@ -142,4 +142,13 @@ class CalendarDayTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "lifts"
+     */
+    public function testPropertyLifts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

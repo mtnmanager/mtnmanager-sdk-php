@@ -121,6 +121,18 @@ class MtnManagerApiTest extends TestCase
     }
 
     /**
+     * Test case for getMenus
+     *
+     * Get menus.
+     *
+     */
+    public function testGetMenus()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getOverview
      *
      * Get overview.

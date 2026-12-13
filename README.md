@@ -76,6 +76,7 @@ Class | Method | HTTP request | Description
 *MtnManagerApi* | [**getFullReport**](docs/Api/MtnManagerApi.md#getfullreport) | **GET** /api/v1/report | Get full report
 *MtnManagerApi* | [**getHours**](docs/Api/MtnManagerApi.md#gethours) | **GET** /api/v1/report/hours | Get operating hours
 *MtnManagerApi* | [**getLifts**](docs/Api/MtnManagerApi.md#getlifts) | **GET** /api/v1/report/lifts | Get lifts
+*MtnManagerApi* | [**getMenus**](docs/Api/MtnManagerApi.md#getmenus) | **GET** /api/v1/report/amenities/menus | Get menus
 *MtnManagerApi* | [**getOverview**](docs/Api/MtnManagerApi.md#getoverview) | **GET** /api/v1/report/overview | Get overview
 *MtnManagerApi* | [**getParkingLots**](docs/Api/MtnManagerApi.md#getparkinglots) | **GET** /api/v1/report/parking-lots | Get parking lots
 *MtnManagerApi* | [**getRuns**](docs/Api/MtnManagerApi.md#getruns) | **GET** /api/v1/report/runs | Get runs
@@ -89,9 +90,11 @@ Class | Method | HTTP request | Description
 
 ## Models
 
+- [Allergen](docs/Model/Allergen.md)
 - [Amenity](docs/Model/Amenity.md)
 - [AmenityCalendarEntry](docs/Model/AmenityCalendarEntry.md)
 - [AmenityCategory](docs/Model/AmenityCategory.md)
+- [AmenityMenuSummary](docs/Model/AmenityMenuSummary.md)
 - [AmenitySchedule](docs/Model/AmenitySchedule.md)
 - [AmenityStatus](docs/Model/AmenityStatus.md)
 - [AppConfig](docs/Model/AppConfig.md)
@@ -104,6 +107,7 @@ Class | Method | HTTP request | Description
 - [DailyForecastImperial](docs/Model/DailyForecastImperial.md)
 - [DailyForecastMetric](docs/Model/DailyForecastMetric.md)
 - [DayOfWeek](docs/Model/DayOfWeek.md)
+- [DietaryTag](docs/Model/DietaryTag.md)
 - [EntityImage](docs/Model/EntityImage.md)
 - [FeatureSize](docs/Model/FeatureSize.md)
 - [FeatureType](docs/Model/FeatureType.md)
@@ -117,10 +121,19 @@ Class | Method | HTTP request | Description
 - [LabelOffset](docs/Model/LabelOffset.md)
 - [Language](docs/Model/Language.md)
 - [Lift](docs/Model/Lift.md)
+- [LiftCalendarEntry](docs/Model/LiftCalendarEntry.md)
+- [LiftSchedule](docs/Model/LiftSchedule.md)
 - [LiftStatus](docs/Model/LiftStatus.md)
 - [LiftType](docs/Model/LiftType.md)
 - [LinkedLift](docs/Model/LinkedLift.md)
 - [MarkerIcon](docs/Model/MarkerIcon.md)
+- [Menu](docs/Model/Menu.md)
+- [MenuAvailability](docs/Model/MenuAvailability.md)
+- [MenuItem](docs/Model/MenuItem.md)
+- [MenuKind](docs/Model/MenuKind.md)
+- [MenuPdf](docs/Model/MenuPdf.md)
+- [MenuPriceVariant](docs/Model/MenuPriceVariant.md)
+- [MenuSection](docs/Model/MenuSection.md)
 - [OperatingHours](docs/Model/OperatingHours.md)
 - [Overview](docs/Model/Overview.md)
 - [OverviewLifts](docs/Model/OverviewLifts.md)

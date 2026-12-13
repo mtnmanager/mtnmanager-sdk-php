@@ -65,12 +65,15 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         'slug' => 'string',
         'category' => '\MtnManager\Model\AmenityCategory',
         'website' => 'string',
+        'booking_url' => 'string',
         'status' => '\MtnManager\Model\AmenityStatus',
         'has_operating_hours' => 'bool',
         'opens_at' => 'string',
         'closes_at' => 'string',
         'schedules' => '\MtnManager\Model\Schedule[]',
-        'images' => '\MtnManager\Model\EntityImage[]'
+        'logo_url' => 'string',
+        'images' => '\MtnManager\Model\EntityImage[]',
+        'menus' => '\MtnManager\Model\AmenityMenuSummary[]'
     ];
 
     /**
@@ -87,12 +90,15 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         'slug' => null,
         'category' => null,
         'website' => null,
+        'booking_url' => null,
         'status' => null,
         'has_operating_hours' => null,
         'opens_at' => null,
         'closes_at' => null,
         'schedules' => null,
-        'images' => null
+        'logo_url' => null,
+        'images' => null,
+        'menus' => null
     ];
 
     /**
@@ -107,12 +113,15 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         'slug' => false,
         'category' => false,
         'website' => false,
+        'booking_url' => false,
         'status' => false,
         'has_operating_hours' => false,
         'opens_at' => true,
         'closes_at' => true,
         'schedules' => false,
-        'images' => false
+        'logo_url' => true,
+        'images' => false,
+        'menus' => false
     ];
 
     /**
@@ -207,12 +216,15 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         'slug' => 'slug',
         'category' => 'category',
         'website' => 'website',
+        'booking_url' => 'booking_url',
         'status' => 'status',
         'has_operating_hours' => 'has_operating_hours',
         'opens_at' => 'opens_at',
         'closes_at' => 'closes_at',
         'schedules' => 'schedules',
-        'images' => 'images'
+        'logo_url' => 'logo_url',
+        'images' => 'images',
+        'menus' => 'menus'
     ];
 
     /**
@@ -227,12 +239,15 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         'slug' => 'setSlug',
         'category' => 'setCategory',
         'website' => 'setWebsite',
+        'booking_url' => 'setBookingUrl',
         'status' => 'setStatus',
         'has_operating_hours' => 'setHasOperatingHours',
         'opens_at' => 'setOpensAt',
         'closes_at' => 'setClosesAt',
         'schedules' => 'setSchedules',
-        'images' => 'setImages'
+        'logo_url' => 'setLogoUrl',
+        'images' => 'setImages',
+        'menus' => 'setMenus'
     ];
 
     /**
@@ -247,12 +262,15 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         'slug' => 'getSlug',
         'category' => 'getCategory',
         'website' => 'getWebsite',
+        'booking_url' => 'getBookingUrl',
         'status' => 'getStatus',
         'has_operating_hours' => 'getHasOperatingHours',
         'opens_at' => 'getOpensAt',
         'closes_at' => 'getClosesAt',
         'schedules' => 'getSchedules',
-        'images' => 'getImages'
+        'logo_url' => 'getLogoUrl',
+        'images' => 'getImages',
+        'menus' => 'getMenus'
     ];
 
     /**
@@ -318,12 +336,15 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('slug', $data ?? [], null);
         $this->setIfExists('category', $data ?? [], null);
         $this->setIfExists('website', $data ?? [], null);
+        $this->setIfExists('booking_url', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('has_operating_hours', $data ?? [], null);
         $this->setIfExists('opens_at', $data ?? [], null);
         $this->setIfExists('closes_at', $data ?? [], null);
         $this->setIfExists('schedules', $data ?? [], null);
+        $this->setIfExists('logo_url', $data ?? [], null);
         $this->setIfExists('images', $data ?? [], null);
+        $this->setIfExists('menus', $data ?? [], null);
     }
 
     /**
@@ -370,6 +391,9 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['website'] === null) {
             $invalidProperties[] = "'website' can't be null";
+        }
+        if ($this->container['booking_url'] === null) {
+            $invalidProperties[] = "'booking_url' can't be null";
         }
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
@@ -558,6 +582,33 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets booking_url
+     *
+     * @return string
+     */
+    public function getBookingUrl()
+    {
+        return $this->container['booking_url'];
+    }
+
+    /**
+     * Sets booking_url
+     *
+     * @param string $booking_url Booking URL for the amenity, empty if it has none. Either a plain link  to open as it is, or, for booking a stay, a template in Google Hotel  Ads' variables to fill with the guest's choices: the check-in date as  `(CHECKINYEAR)`, `(CHECKINMONTH)` and `(CHECKINDAY)` (zero-padded),  with `(LENGTH)` (nights) or the check-out date as `(CHECKOUTYEAR)`,  `(CHECKOUTMONTH)` and `(CHECKOUTDAY)`. It may also take the guests,  `(NUM-ADULTS)` and `(NUM-CHILDREN)` or `(NUM-GUESTS)`, and the  two-letter language, `(USER-LANGUAGE)`. Ask only for what it uses.
+     *
+     * @return self
+     */
+    public function setBookingUrl($booking_url)
+    {
+        if (is_null($booking_url)) {
+            throw new \InvalidArgumentException('non-nullable booking_url cannot be null');
+        }
+        $this->container['booking_url'] = $booking_url;
+
+        return $this;
+    }
+
+    /**
      * Gets status
      *
      * @return \MtnManager\Model\AmenityStatus
@@ -707,6 +758,40 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets logo_url
+     *
+     * @return string|null
+     */
+    public function getLogoUrl()
+    {
+        return $this->container['logo_url'];
+    }
+
+    /**
+     * Sets logo_url
+     *
+     * @param string|null $logo_url Full public URL to the amenity's logo image (a PNG, separate from its  images). `null` if no logo is set.
+     *
+     * @return self
+     */
+    public function setLogoUrl($logo_url)
+    {
+        if (is_null($logo_url)) {
+            array_push($this->openAPINullablesSetToNull, 'logo_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('logo_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['logo_url'] = $logo_url;
+
+        return $this;
+    }
+
+    /**
      * Gets images
      *
      * @return \MtnManager\Model\EntityImage[]|null
@@ -729,6 +814,33 @@ class Amenity implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable images cannot be null');
         }
         $this->container['images'] = $images;
+
+        return $this;
+    }
+
+    /**
+     * Gets menus
+     *
+     * @return \MtnManager\Model\AmenityMenuSummary[]|null
+     */
+    public function getMenus()
+    {
+        return $this->container['menus'];
+    }
+
+    /**
+     * Sets menus
+     *
+     * @param \MtnManager\Model\AmenityMenuSummary[]|null $menus The amenity's published menus that are in season, in order. Empty when  it has none. The full menus are at `GET /api/v1/report/amenities/menus`.
+     *
+     * @return self
+     */
+    public function setMenus($menus)
+    {
+        if (is_null($menus)) {
+            throw new \InvalidArgumentException('non-nullable menus cannot be null');
+        }
+        $this->container['menus'] = $menus;
 
         return $this;
     }
